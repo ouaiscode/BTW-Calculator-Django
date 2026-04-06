@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>BTW Calculator</title>
+</head>
+<body>
+    <h1>BTW Calculator</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Bedrag exclusief BTW (€):</label><br>
+        <input type="number" name="bedrag_excl" step="0.01" required><br><br>
+
+        <label>BTW-percentage (%):</label><br>
+        <input type="number" name="btw_percentage" step="0.01" required><br><br>
+
+        <button type="submit">Bereken</button>
+    </form>
+
+    {% if result %}
+        <h2>Resultaat</h2>
+        <p>BTW-bedrag: €{{ result.btw_bedrag }}</p>
+        <p>Totaal inclusief BTW: €{{ result.totaal_incl }}</p>
+    {% endif %}
+
+    {% if history %}
+        <h2>Geschiedenis</h2>
+        <table border="1">
+            <tr>
+                <th>Bedrag excl.</th>
+                <th>BTW %</th>
+                <th>BTW-bedrag</th>
+                <th>Totaal incl.</th>
+                <th>Datum</th>
+            </tr>
+            {% for entry in history %}
+            <tr>
+                <td>€{{ entry.bedrag_excl }}</td>
+                <td>{{ entry.btw_percentage }}%</td>
+                <td>€{{ entry.btw_bedrag }}</td>
+                <td>€{{ entry.totaal_incl }}</td>
+                <td>{{ entry.datum }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
